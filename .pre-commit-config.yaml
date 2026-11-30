@@ -72,3 +72,8 @@ repos:
         args: ["--no-ai-attribution"]
         stages: [commit-msg]
         files: COMMIT_EDITMSG$
+
+      # The blind cross review (AGENTS.md, "Review before a pull request"):
+      # `make cross-review`. Its manifest pins it to the manual stage, so no
+      # commit runs it.
+      - id: cross-review
