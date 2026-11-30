@@ -66,9 +66,14 @@ repos:
   # hook above; this one is only for attribution. The filter is unanchored
   # because a linked worktree hands the hook .git/worktrees/<name>/COMMIT_EDITMSG.
   - repo: https://github.com/ivan-pinatti-labs/pre-commit-checklists
-    rev: v3.7.4
+    rev: v3.8.0
     hooks:
       - id: checklist-git-commit-msg
         args: ["--no-ai-attribution"]
         stages: [commit-msg]
         files: COMMIT_EDITMSG$
+
+      # The blind cross review (AGENTS.md, "Review before a pull request"):
+      # `make cross-review`. Its manifest pins it to the manual stage, so no
+      # commit runs it.
+      - id: cross-review
